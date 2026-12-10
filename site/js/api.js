@@ -1,5 +1,5 @@
 /* Acesso a dados.
- *  - GitHubAPI: cadastro publicado no site (dados/motores.js) + estado/histórico/registro no Worker.
+ *  - GitHubAPI: cadastro publicado no site (dados/motores.js) + estado/histórico/registro no Worker (dados no GitHub).
  *  - TesteAPI: mesmo cadastro, registro simulado no navegador (localStorage). Usado quando não há urlApi. */
 (function (g) {
   "use strict";
@@ -113,7 +113,7 @@
     g.dispatchEvent(new CustomEvent("motor:navegar", { detail: uid }));
   }
 
-  /* ===================== GitHub Pages + Cloudflare Worker ===================== */
+  /* ===================== site publicado + Cloudflare Worker ===================== */
   /* Cadastro: dados/motores.js publicado no site (pode estar 1–2 min atrasado).
    * Estado e histórico: lidos ao vivo no Worker. Se o Worker não responder, mostra o publicado. */
   function GitHubAPI(cfg) {

@@ -4,7 +4,7 @@
 
 const MOTORES = Array.isArray(window.MOTORES) ? window.MOTORES : [];
 const POR_UID = Object.fromEntries(MOTORES.map(m => [m.uid, m]));
-const MODELO_URL = /USUARIO\.github\.io|AMBIENTE|ID_DO_FLUXO|ASSINATURA|SEU_DOMINIO|localhost|127\.0\.0\.1|^file:/;
+const MODELO_URL = /SEU-SITE|USUARIO\.github\.io|AMBIENTE|ID_DO_FLUXO|ASSINATURA|SEU_DOMINIO|localhost|127\.0\.0\.1|^file:/;
 const KEY_URL = "etiquetas_url_base";
 const KEY_AVULSAS = "etiquetas_avulsas";
 
@@ -21,7 +21,7 @@ let avulsas = lerLS(KEY_AVULSAS, []);
 urlBase.value = lerLS(KEY_URL, "") || urlDaBase();
 
 function urlDaBase() {
-  // publicado no GitHub Pages: a própria raiz do site é a URL do QR
+  // site publicado (Render): a própria raiz do site é a URL do QR
   if (/^https:/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.hostname)) return new URL("../", location.href).href;
   const u = (MOTORES.find(m => m.url_qr) || {}).url_qr || "";
   return u.replace(/[?&]uid=.*$/, "");

@@ -1,0 +1,18 @@
+# Uma vez por dia (e quando quiser, pelo botão "Run workflow"), pede ao Render um novo build do site.
+# Isso atualiza as planilhas de exportação (motores_excel.csv, historico_excel.csv) e o status de reserva
+# mostrado quando o Worker está fora do ar. Precisa do secret RENDER_DEPLOY_HOOK.
+name: Atualizar site (diário)
+on:
+  schedule:
+    - cron: "17 9 * * *"     # 06:17 em Brasília
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disparar deploy no Render
+        env:
+          HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "Secret RENDER_DEPLOY_HOOK não configurado"; exit 1; fi
+          curl -fsS -X POST "$HOOK" > /dev/null && echo "Deploy solicitado"

@@ -6,11 +6,11 @@ Cada etiqueta: QR com a URL do site + UID grande + JDE, matrícula e nº de sér
 antes de colar, e a pasta de origem das fotos (onde o motor estava).
 
 Uso típico:
-    python ferramentas/gerar_etiquetas.py --url-base "https://usuario.github.io/controle-motores/"
+    python ferramentas/gerar_etiquetas.py --url-base "https://controle-motores.onrender.com/"
     python ferramentas/gerar_etiquetas.py --dia "18 AGOSTO"            # só um dia de fotos
     python ferramentas/gerar_etiquetas.py --so-pendentes --reserva 40    # + 40 etiquetas em branco a partir do próximo UID
 
-Sem --url-base, usa a URL_QR montada pelo construir.py. Se ainda for o modelo (USUARIO.github.io),
+Sem --url-base, usa a URL_QR montada pelo construir.py. Se ainda for o modelo (SEU-SITE.onrender.com),
 o PDF sai com a marca "TESTE – NÃO COLAR": QR impresso com URL errada não tem conserto em campo.
 
 Requer: pip install reportlab
@@ -29,7 +29,7 @@ except ImportError:
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(AQUI)
-MODELO_URL = ("USUARIO.github.io", "AMBIENTE", "ID_DO_FLUXO", "ASSINATURA", "SEU_DOMINIO")
+MODELO_URL = ("SEU-SITE", "USUARIO.github.io", "AMBIENTE", "ID_DO_FLUXO", "ASSINATURA", "SEU_DOMINIO")
 
 
 def ler_js(caminho):

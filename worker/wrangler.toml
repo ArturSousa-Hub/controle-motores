@@ -8,7 +8,7 @@ compatibility_date = "2025-06-01"
 [vars]
 REPO = "USUARIO/controle-motores"          # dono/repositório no GitHub
 BRANCH = "main"
-ORIGENS = "https://usuario.github.io"      # origem do GitHub Pages (sem o caminho); várias separadas por vírgula
+ORIGENS = "https://controle-motores.onrender.com"   # endereço do site no Render (sem barra no fim); vários separados por vírgula
 FUSO = "America/Sao_Paulo"
 REQ_REGEX = '^[A-Z0-9][A-Z0-9\-/.]{3,29}$' # igual ao reqRegex de site/js/config.js
 REQ_EXEMPLO = "ex.: 4500123 ou RQ-2026/0451"

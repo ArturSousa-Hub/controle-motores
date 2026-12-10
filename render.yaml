@@ -1,0 +1,39 @@
+# Blueprint do Render: site estático gerado a partir deste repositório.
+# Render → New → Blueprint → escolher o repositório. Depois preencha URL_API (URL do Worker).
+services:
+  - type: web
+    runtime: static
+    name: controle-motores
+    branch: main
+    buildCommand: python3 ferramentas/construir.py --saida _site
+    staticPublishPath: _site
+    autoDeploy: true
+    # Só republica quando o cadastro, o site ou o build mudam. Os registros de campo
+    # (dados/estado/) NÃO disparam build: a página lê o status ao vivo no Worker.
+    # Um build diário (.github/workflows/atualizar-site.yml) atualiza as planilhas de exportação.
+    buildFilter:
+      paths:
+        - site/**
+        - dados/cadastro.csv
+        - fotos/**
+        - ferramentas/construir.py
+        - ferramentas/esquema.py
+        - render.yaml
+    envVars:
+      - key: URL_API
+        sync: false            # pedido no primeiro deploy: https://controle-motores.<conta>.workers.dev
+      - key: SKIP_INSTALL_DEPS
+        value: "true"          # o build usa só a biblioteca padrão do Python
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
+      - path: /
+        name: Cache-Control
+        value: no-cache
+      - path: /dados/*
+        name: Cache-Control
+        value: no-cache

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""Monta o site (GitHub Pages) a partir de site/ e dados/. Roda na Action a cada push e também localmente.
+"""Monta o site a partir de site/ e dados/. É o comando de build do Render e também roda localmente.
 
     python ferramentas/construir.py                         # modo teste (sem Worker), saída em _site/
     python ferramentas/construir.py --url-api https://controle-motores.SEU.workers.dev
+    (no Render: URL_API vem da variável de ambiente e a URL do site de RENDER_EXTERNAL_URL)
 
 Valida os dados (UID único e no formato, status válido, estado de cada motor) e para com erro se algo
 estiver errado: assim um CSV quebrado nunca chega ao site publicado.
@@ -114,13 +115,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--saida", default=os.path.join(RAIZ, "_site"))
     ap.add_argument("--url-api", default=os.environ.get("URL_API", ""), help="URL do Worker (vazio = modo teste)")
-    ap.add_argument("--url-site", default=os.environ.get("URL_SITE", ""), help="URL pública do site (para o QR)")
+    ap.add_argument("--url-site", default=os.environ.get("URL_SITE") or os.environ.get("RENDER_EXTERNAL_URL", ""),
+                    help="URL pública do site (para o QR). No Render vem de RENDER_EXTERNAL_URL")
     ap.add_argument("--so-validar", action="store_true")
     a = ap.parse_args()
 
-    repo = os.environ.get("GITHUB_REPOSITORY", "")
-    url_site = a.url_site or (f"https://{repo.split('/')[0].lower()}.github.io/{repo.split('/')[1]}/" if "/" in repo
-                              else "https://USUARIO.github.io/controle-motores/")
+    url_site = a.url_site or "https://SEU-SITE.onrender.com/"
     if not url_site.endswith("/"):
         url_site += "/"
     url_api = a.url_api.strip().rstrip("/")
@@ -171,7 +171,7 @@ def main():
     if fotos:
         shutil.copytree(os.path.join(RAIZ, "fotos"), os.path.join(saida, "fotos"))
     open(os.path.join(saida, ".nojekyll"), "w").close()
-    # o GitHub Pages guarda cache por ~10 min: versão na URL força o celular a pegar os arquivos novos
+    # versão na URL dos arquivos: o celular nunca fica com CSS/JS antigo em cache depois de um deploy
     vq = datetime.now().strftime("%Y%m%d%H%M%S")
     for pag in ("index.html", os.path.join("etiquetas", "index.html")):
         pp = os.path.join(saida, pag)

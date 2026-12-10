@@ -1,8 +1,11 @@
-# Em pull requests (edição do cadastro por outra pessoa): só valida, não publica.
+# A cada push ou pull request: valida os dados e testa o Worker.
+# (O site em si é montado e publicado pelo Render; um erro aqui também faz o build do Render falhar.)
 name: Validar dados
 on:
+  push:
+    branches: [main]
+    paths-ignore: ["dados/estado/**"]
   pull_request:
-    paths: ["dados/**", "ferramentas/**", "site/js/regras.js", "worker/**"]
 jobs:
   validar:
     runs-on: ubuntu-latest
