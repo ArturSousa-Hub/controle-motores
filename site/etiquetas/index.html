@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Etiquetas QR – Motores sobressalentes</title>
+<link rel="stylesheet" href="style.css">
+<!-- Biblioteca de QR (a mesma do gerador antigo). Para uso sem internet, salve este arquivo como
+     qrcode.min.js nesta pasta e troque o src para "qrcode.min.js". -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="../dados/motores.js"></script>
+</head>
+<body>
+<div class="wrap no-print">
+  <h1>Etiquetas QR – Motores sobressalentes</h1>
+  <p class="subtitle">As etiquetas saem da base publicada (dados/motores.js) na ordem de campo. O QR leva à página do motor.
+     Para o lote oficial, prefira o PDF de <code>ferramentas/gerar_etiquetas.py</code>; esta página serve para conferir e reimprimir.</p>
+
+  <div class="panel">
+    <label>URL do site (GitHub Pages), sem o uid
+      <input type="text" id="urlBase" placeholder="https://usuario.github.io/controle-motores/">
+    </label>
+    <div id="urlAviso" class="aviso"></div>
+  </div>
+
+  <div class="panel filtros">
+    <label>Dia das fotos
+      <select id="fDia"><option value="">Todos</option></select>
+    </label>
+    <label>Busca (UID, JDE, matrícula)
+      <input type="text" id="fBusca" placeholder="MTR-0042, 577168, 042642…">
+    </label>
+    <label class="check"><input type="checkbox" id="fPend" checked> Só conferência PENDENTE</label>
+    <label>Ordem
+      <select id="fOrdem"><option value="campo">Ordem de campo (fotos)</option><option value="uid">UID</option></select>
+    </label>
+    <label>Reserva em branco
+      <input type="number" id="fReserva" min="0" max="200" value="0">
+    </label>
+  </div>
+
+  <div class="panel add-panel">
+    <input type="text" id="tagInput" placeholder="Reimprimir uma etiqueta: digite o UID (ex.: MTR-0030)" />
+    <button id="addBtn">Adicionar</button>
+  </div>
+
+  <div class="toolbar">
+    <span id="counter">0 etiquetas</span>
+    <div>
+      <button id="clearAllBtn">Limpar avulsas</button>
+      <button id="printBtn" class="primary">Imprimir (A4, 3 × 7)</button>
+    </div>
+  </div>
+</div>
+
+<div id="sheet" class="sheet"></div>
+<div id="emptyState" class="empty no-print">Nenhuma etiqueta com esses filtros.</div>
+
+<script src="script.js"></script>
+</body>
+</html>

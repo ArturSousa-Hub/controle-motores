@@ -1,0 +1,9 @@
+{
+  "name": "controle-motores-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/teste_worker.mjs",
+    "deploy": "wrangler deploy"
+  }
+}

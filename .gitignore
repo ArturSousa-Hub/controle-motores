@@ -1,0 +1,10 @@
+_site/
+__pycache__/
+*.pyc
+node_modules/
+.wrangler/
+.dev.vars
+# planilhas e pacotes de origem ficam fora do repositório público
+*.xlsx
+*.zip
+etiquetas_*.pdf

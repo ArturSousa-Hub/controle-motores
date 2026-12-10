@@ -1,0 +1,45 @@
+# Valida os dados e publica o site no GitHub Pages a cada alteração na branch main
+# (inclusive os commits que o Worker faz a cada registro de campo).
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+    paths: ["dados/**", "site/**", "fotos/**", "ferramentas/construir.py", "ferramentas/esquema.py", ".github/workflows/publicar.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# vários registros seguidos: só a publicação mais recente importa
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construir:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validar dados e montar o site
+        env:
+          URL_API: ${{ vars.URL_API }}
+        run: python ferramentas/construir.py --saida _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  publicar:
+    needs: construir
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

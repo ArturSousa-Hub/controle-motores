@@ -1,0 +1,14 @@
+# Cloudflare Worker que grava os registros da página do QR no repositório.
+# Publicar:  npx wrangler deploy        (dentro da pasta worker/)
+# Token:     npx wrangler secret put GITHUB_TOKEN
+name = "controle-motores"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+[vars]
+REPO = "USUARIO/controle-motores"          # dono/repositório no GitHub
+BRANCH = "main"
+ORIGENS = "https://usuario.github.io"      # origem do GitHub Pages (sem o caminho); várias separadas por vírgula
+FUSO = "America/Sao_Paulo"
+REQ_REGEX = '^[A-Z0-9][A-Z0-9\-/.]{3,29}$' # igual ao reqRegex de site/js/config.js
+REQ_EXEMPLO = "ex.: 4500123 ou RQ-2026/0451"
