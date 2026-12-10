@@ -1,4 +1,4 @@
-# Controle de Motores Sobressalentes – Galpão 297
+# Controle de Motores Sobressalentes
 
 Sistema de controle dos motores elétricos sobressalentes do galpão 297.
 
