@@ -1,0 +1,9 @@
+{
+  "liveServer.settings.root": "/site",
+  "liveServer.settings.file": "index.html",
+  "liveServer.settings.ignoreFiles": ["_site/**", "dados/estado/**"],
+  "files.eol": "\n",
+  "files.encoding": "utf8",
+  "editor.formatOnSave": false,
+  "files.exclude": { "**/__pycache__": true }
+}

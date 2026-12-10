@@ -8,3 +8,4 @@ node_modules/
 *.xlsx
 *.zip
 etiquetas_*.pdf
+site/dados/

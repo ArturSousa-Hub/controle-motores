@@ -211,6 +211,12 @@ def main():
         for h in historico_geral:
             w.writerow([h.get(c, "") for c in COLS_HIST])
 
+    # cópia para desenvolvimento: com isto o Live Server do VS Code abre site/index.html direto
+    # (site/dados/ está no .gitignore)
+    if not os.environ.get("RENDER"):
+        os.makedirs(os.path.join(RAIZ, "site", "dados"), exist_ok=True)
+        shutil.copy(os.path.join(saida, "dados", "motores.js"), os.path.join(RAIZ, "site", "dados", "motores.js"))
+
     modo = "github → " + url_api if url_api else "teste (sem Worker)"
     print(f"Site em {saida}: {len(motores)} motores, {len(historico_geral)} registros, "
           f"{sum(1 for m in motores if m['fotos'])} com fotos | modo {modo} | QR: {url_site}?uid=…")

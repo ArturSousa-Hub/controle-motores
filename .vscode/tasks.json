@@ -1,0 +1,32 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Preparar dados para o Live Server",
+      "detail": "Gera site/dados/motores.js a partir de dados/ (rode de novo depois de mudar o cadastro)",
+      "type": "shell",
+      "command": "python ferramentas/construir.py",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Validar dados",
+      "type": "shell",
+      "command": "python ferramentas/construir.py --so-validar",
+      "problemMatcher": []
+    },
+    {
+      "label": "Empacotar Worker (worker/dist/worker.js)",
+      "detail": "Rode depois de mudar site/js/regras.js ou worker/src/index.js",
+      "type": "shell",
+      "command": "python ferramentas/empacotar_worker.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "Testar Worker",
+      "type": "shell",
+      "command": "node worker/test/teste_worker.mjs",
+      "problemMatcher": []
+    }
+  ]
+}
