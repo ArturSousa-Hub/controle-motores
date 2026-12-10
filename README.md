@@ -57,7 +57,7 @@ Crie o repositório **público** (ex.: `controle-motores`) e envie este conteúd
 1. Em dashboard.render.com: **New → Blueprint** → conecte a conta do GitHub → escolha o repositório.
    O Render lê o `render.yaml` e cria o site estático `controle-motores`.
 2. Quando pedir `URL_API`, deixe em branco por enquanto (o site sobe em **modo teste**: gravações só no navegador).
-3. Ao terminar o primeiro deploy, anote o endereço: `https://controle-motores.onrender.com` (ou o nome que o Render der).
+3. Ao terminar o primeiro deploy, anote o endereço: `https://controle-motores-yozd.onrender.com` (ou o nome que o Render der).
    O build usa `python3` (só a biblioteca padrão). Se o log acusar falta de Python, troque o buildCommand por
    `python ferramentas/construir.py --saida _site`.
 
@@ -75,9 +75,9 @@ Crie o repositório **público** (ex.: `controle-motores`) e envie este conteúd
    | Nome | Tipo | Valor |
    |---|---|---|
    | `GITHUB_TOKEN` | Secret | o token do passo 3 |
-   | `REPO` | Text | `usuario/controle-motores` |
+   | `REPO` | Text | `ArturSousa-Hub/controle-motores` |
    | `BRANCH` | Text | `main` |
-   | `ORIGENS` | Text | `https://controle-motores.onrender.com` (endereço do passo 2, sem barra no fim) |
+   | `ORIGENS` | Text | `https://controle-motores-yozd.onrender.com` (endereço do passo 2, sem barra no fim) |
    | `FUSO` | Text | `America/Sao_Paulo` |
    | `REQ_REGEX` | Text | `^[A-Z0-9][A-Z0-9\-/.]{3,29}$` |
 
@@ -96,7 +96,7 @@ No GitHub: **Settings → Secrets and variables → Actions → New repository s
 Teste em **Actions → Atualizar site (diário) → Run workflow**.
 
 ### 7. Testar antes de imprimir
-1. No celular, abra `https://controle-motores.onrender.com/?uid=MTR-0002`.
+1. No celular, abra `https://controle-motores-yozd.onrender.com/?uid=MTR-0002`.
 2. Faça uma retirada e uma devolução com requisição de teste e confira os 2 commits em `dados/estado/MTR-0002.json`.
 3. Tente uma ação proibida (ex.: devolver um motor disponível): o Worker recusa.
 4. Desfaça o teste: reverta os commits ou volte o `MTR-0002.json` ao estado inicial.
@@ -104,7 +104,7 @@ Teste em **Actions → Atualizar site (diário) → Run workflow**.
 ### 8. Etiquetas
 Pelo navegador em `…onrender.com/etiquetas/`, ou:
 ```
-python ferramentas/construir.py --url-site https://controle-motores.onrender.com/
+python ferramentas/construir.py --url-site https://controle-motores-yozd.onrender.com/
 python ferramentas/gerar_etiquetas.py --ordem campo --reserva 9
 ```
 Enquanto a URL for o modelo (`SEU-SITE.onrender.com`), o PDF sai marcado "TESTE – NÃO COLAR".
